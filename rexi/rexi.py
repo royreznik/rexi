@@ -3,7 +3,7 @@ import re
 from typing import Iterable, Match, Optional, cast
 
 from colorama import Fore
-from textual import on
+from textual import on, work
 from textual.app import App, ComposeResult, ReturnType
 from textual.containers import Container, Horizontal, ScrollableContainer
 from textual.screen import ModalScreen
@@ -33,7 +33,7 @@ class GroupMatch:
         )
 
     def __repr__(self) -> str:
-        return f"Group \"{'|'.join(map(str, self.keys))}\": \"{self.value}\""
+        return f'Group "{"|".join(map(str, self.keys))}": "{self.value}"'
 
 
 class Help(ModalScreen[ReturnType]):
@@ -81,7 +81,7 @@ class RexiApp(App[ReturnType]):
         with Horizontal(id="inputs"):
             yield Input(value=self.pattern, placeholder="Enter regex pattern")
             yield Select(
-                zip(self.regex_modes, self.regex_modes),
+                zip(self.regex_modes, self.regex_modes, strict=True),
                 id="select",
                 allow_blank=False,
                 value=self.regex_current_mode,
@@ -104,16 +104,14 @@ class RexiApp(App[ReturnType]):
     @on(Input.Changed)
     async def on_input_changed(self, message: Input.Changed) -> None:
         self.pattern = message.value
-        self.run_worker(self.update_regex(message.value), exclusive=True)
+        self.update_regex(message.value)
 
     @on(Select.Changed)
     async def on_select_changed(self, message: Select.Changed) -> None:
         self.regex_current_mode = cast(str, message.value)
-        self.run_worker(
-            self.update_regex(cast(Input, self.query_one("Input")).value),
-            exclusive=True,
-        )
+        self.update_regex(cast(Input, self.query_one("Input")).value)
 
+    @work(exclusive=True)
     async def update_regex(self, str_pattern: str) -> None:
         output_widget = self.query_one("#output", Static)
         groups_widget = self.query_one("#groups", Static)
@@ -180,7 +178,7 @@ class RexiApp(App[ReturnType]):
         groups += [
             GroupMatch([index], group, start, end)
             for index, (group, (start, end)) in enumerate(
-                zip(match.groups(), match.regs[1:]), start=1
+                zip(match.groups(), match.regs[1:], strict=True), start=1
             )
         ]
 

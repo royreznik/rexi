@@ -55,12 +55,10 @@ def rexi_cli(
         except OSError:
             pass
         # Windows uses "con:" for stdin device name
-        sys.stdin = open("con:" if os.name == "nt" else "/dev/tty", "rb")  # type: ignore[assignment]
+        sys.stdin = open("con:" if os.name == "nt" else "/dev/tty", "rb")
     else:
         raise typer.BadParameter(
-            "stdin is empty, "
-            "please provide text thru the stdin "
-            "or use the `-i` flag"
+            "stdin is empty, please provide text thru the stdin or use the `-i` flag"
         )
     app: RexiApp[int] = RexiApp(
         input_text, initial_mode=initial_mode, initial_pattern=initial_pattern
