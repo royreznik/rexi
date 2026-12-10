@@ -17,10 +17,10 @@ publish: build
 
 format:
 	poetry run ruff format rexi/ tests/
-	poetry run ruff --fix rexi/ tests/
+	poetry run ruff check --fix rexi/ tests/
 
 lint:
-	poetry run ruff rexi/ tests/
+	poetry run ruff check rexi/ tests/
 	poetry run mypy rexi/ tests/
 
 bump:
