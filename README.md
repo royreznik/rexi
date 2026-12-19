@@ -7,7 +7,7 @@
      <a href="https://img.shields.io/github/license/royreznik/rexi"><img src="https://img.shields.io/github/license/royreznik/rexi" alt="License"></a>
      <a href="https://codecov.io/gh/royreznik/rexi"><img src="https://codecov.io/gh/royreznik/rexi/graph/badge.svg?token=LOIYAMEI08" alt="coverage"></a>
      <a href="https://pypi.org/project/rexi/"><img src="https://img.shields.io/pypi/pyversions/rexi" alt="versions"></a>
-     <img src="https://img.shields.io/badge/code%20style-black-black" alt="style">
+     <img src="https://img.shields.io/badge/code%20style-ruff-000000" alt="style">
 </p>
 
 ---

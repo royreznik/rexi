@@ -7,11 +7,11 @@ readme = "README.md"
 classifiers = [
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.8",
-    "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12"
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14"
 ]
 homepage = "https://github.com/royreznik/rexi"
 repository = "https://github.com/royreznik/rexi"
@@ -22,21 +22,20 @@ rexi = "rexi.cli:app"
 [tool.poetry.dependencies]
 python = "^3.10"
 colorama = "^0.4.6"
-typer = "^0.9.0"
-textual = "^0.52.1"
-click = "~=8.1.0"
+typer = "^0.29.1"
+textual = "^8.2.8"
+click = "^8.5.1"
 
 
 [tool.poetry.group.dev.dependencies]
-textual-dev = "^1.4.0"
-black = "^24.1.1"
-pytest = "^7.4.3"
-ruff = "^0.1.9"
-mypy = "^1.8.0"
-pytest-cov = "^4.1.0"
-bump-my-version = "^0.15.4"
-types-colorama = "^0.4.15.20240106"
-pytest-asyncio = "^0.23.4"
+textual-dev = "^1.8.0"
+pytest = "^9.2.0"
+ruff = "^0.17.6"
+mypy = "^2.4.1"
+pytest-cov = "^7.1.0"
+bump-my-version = "^1.8.7"
+types-colorama = "^0.4.15.20260508"
+pytest-asyncio = "^1.5.0"
 ipdb = "^0.13.13"
 
 [tool.ruff.lint]
@@ -77,6 +76,7 @@ replace = "version = \"{new_version}\""
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 
 
 

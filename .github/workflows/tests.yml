@@ -6,25 +6,31 @@ on:
     paths:
       - rexi/**
       - tests/**
+      - pyproject.toml
+      - poetry.lock
+      - .github/workflows/tests.yml
   pull_request:
     paths:
       - rexi/**
       - tests/**
+      - pyproject.toml
+      - poetry.lock
+      - .github/workflows/tests.yml
 
 jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v4
+      - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.14"
       - uses: snok/install-poetry@v1
-      - uses: actions/cache@v3
+      - uses: actions/cache@v4
         id: cached-poetry-dependencies
         with:
           path: .venv
-          key: venv-Linux-3.11-${{ hashFiles('**/pyproject.toml') }}
+          key: venv-Linux-3.14-${{ hashFiles('**/poetry.lock') }}
       - name: install deps
         if: steps.cached-poetry-dependencies.outputs.cache-hit != 'true'
         run: make install
@@ -35,26 +41,26 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.8", "3.9", "3.10", "3.11", "3.12"]
+        python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
         os: [ubuntu-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
       - uses: snok/install-poetry@v1
-      - uses: actions/cache@v3
+      - uses: actions/cache@v4
         id: cached-poetry-dependencies
         with:
           path: .venv
-          key: venv-${{ runner.os }}-${{ matrix.python-version }}-${{ hashFiles('**/pyproject.toml') }}
+          key: venv-${{ runner.os }}-${{ matrix.python-version }}-${{ hashFiles('**/poetry.lock') }}
       - name: install deps
         if: steps.cached-poetry-dependencies.outputs.cache-hit != 'true'
-        run: rm -rf poetry.lock && make install
+        run: make install
       - name: test
         run: make test
-      - uses: codecov/codecov-action@v3
+      - uses: codecov/codecov-action@v5
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
         
