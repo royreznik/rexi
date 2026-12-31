@@ -1,5 +1,6 @@
 import dataclasses
 import re
+from collections import Counter
 from typing import Iterable, Match, Optional, cast
 
 from colorama import Fore
@@ -137,23 +138,32 @@ class RexiApp(App[ReturnType]):
 
     def create_highlighted_output(self, groups_matches: list["GroupMatch"]) -> str:
         output = ""
-        starts = {group.start for group in groups_matches if not group.is_first}
+        # A capture can end while an enclosing capture is still active.
+        capture_changes: Counter[int] = Counter()
+        for group in groups_matches:
+            if not group.is_first:
+                capture_changes[group.start] += 1
+                capture_changes[group.end] -= 1
+
         first_starts = {group.start for group in groups_matches if group.is_first}
-        ends = {group.end for group in groups_matches if not group.is_first}
         first_ends = {group.end for group in groups_matches if group.is_first}
         input_length = len(self.input_content)
+        active_captures = 0
         for character in range(input_length):
             if character in first_starts and character not in first_ends:
                 output += UNDERLINE
-            if character in starts and character not in ends:
-                output += Fore.RED
-            if character in ends and character not in starts:
-                output += Fore.RESET
+            if character in capture_changes:
+                was_active = active_captures > 0
+                active_captures += capture_changes[character]
+                if not was_active and active_captures:
+                    output += Fore.RED
+                elif was_active and not active_captures:
+                    output += Fore.RESET
             if character in first_ends and character not in first_starts:
                 output += RESET_UNDERLINE
             output += self.input_content[character]
 
-        if input_length in ends:
+        if active_captures:
             output += Fore.RESET
         if input_length in first_ends:
             output += RESET_UNDERLINE

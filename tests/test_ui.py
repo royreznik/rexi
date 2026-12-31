@@ -48,6 +48,14 @@ async def test_input_box_with_initial_pattern() -> None:
         )
 
 
+@pytest.mark.parametrize("pattern", ["(a(b)c)", "((ab)c)", "(a(bc))", "(a)(bc)"])
+async def test_contiguous_capture_highlight(pattern: str) -> None:
+    app: RexiApp[int] = RexiApp("abcd", initial_pattern=pattern)
+    async with app.run_test():
+        result = str(app.query_one("#output", Static).content)
+        assert result == f"{UNDERLINE}{Fore.RED}abc{Fore.RESET}{RESET_UNDERLINE}d"
+
+
 async def test_switch_modes() -> None:
     app: RexiApp[int] = RexiApp("This iS! aTe xt2 F0r T3sT!ng")
     async with app.run_test() as pilot:
